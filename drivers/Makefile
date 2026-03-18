@@ -190,4 +190,8 @@ obj-$(CONFIG_MOST)		+= most/
 obj-$(CONFIG_PECI)		+= peci/
 obj-$(CONFIG_HTE)		+= hte/
 
+#pri add by xiarui for resmon_sys 20240904 begin
+obj-m             += resmon/
+#pri add by xiarui for resmon_sys 20240904 end
+
 include $(KCONFIG_EXT_PREFIX)Makefile.ext

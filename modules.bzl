@@ -6,6 +6,10 @@ This module contains a full list of kernel modules
  compiled by GKI.
 """
 
+# pri add by xiarui for resmon_sys.ko 20240905 start
+load("//kernel-6.1:pri_modules.bzl", "pri_modules_list")
+# pri add by xiarui for resmon_sys.ko 20240905 end
+
 _COMMON_GKI_MODULES_LIST = [
     # keep sorted
     "drivers/block/zram/zram.ko",
@@ -119,5 +123,9 @@ def get_gki_modules_list(arch = None):
             str(native.package_relative_label(":x")).removesuffix(":x"),
             arch,
         ))
+
+    # pri add by xiarui for resmon_sys.ko 20240905 start
+    gki_modules_list += pri_modules_list
+    # pri add by xiarui for resmon_sys.ko 20240905 end
 
     return gki_modules_list

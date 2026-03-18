@@ -95,6 +95,9 @@ struct device;
 int devm_gpio_request(struct device *dev, unsigned gpio, const char *label);
 int devm_gpio_request_one(struct device *dev, unsigned gpio,
 			  unsigned long flags, const char *label);
+//drv add by liujiaxin, start 20250625
+void devm_gpio_free(struct device *dev, unsigned int gpio);
+//drv add by liujiaxin, end 20250625
 
 #else /* ! CONFIG_GPIOLIB */
 
@@ -238,6 +241,13 @@ static inline int devm_gpio_request_one(struct device *dev, unsigned gpio,
 	WARN_ON(1);
 	return -EINVAL;
 }
+
+//drv add by liujiaxin, start 20250625
+static inline void devm_gpio_free(struct device *dev, unsigned int gpio)
+{
+	WARN_ON(1);
+}
+//drv add by liujiaxin, end 20250625
 
 #endif /* ! CONFIG_GPIOLIB */
 
